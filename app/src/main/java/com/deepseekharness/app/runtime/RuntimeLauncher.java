@@ -86,16 +86,25 @@ final class RuntimeLauncher {
       // callers still prepare here; no mutable filesystem proof survives a builder invocation.
       if (preparedPreloads == null) RuntimeLauncherAssets.prepare(context, apk);
       String bridge = "--require=" + RuntimeLauncherAssets.GUEST + "/bridge-token-compat.cjs";
+      String privacy = "--require=" + RuntimeLauncherAssets.GUEST + "/api-privacy-redaction.cjs";
       String previous = builder.environment().getOrDefault("NODE_OPTIONS", "");
-      if (!java.util.Arrays.asList(previous.split("\\s+")).contains(bridge))
-        builder
-            .environment()
-            .put("NODE_OPTIONS", bridge + (previous.isEmpty() ? "" : " " + previous));
+      for (String preload : java.util.List.of(bridge, privacy))
+        if (!java.util.Arrays.asList(previous.split("\\s+")).contains(preload))
+          previous = preload + (previous.isEmpty() ? "" : " " + previous);
+      builder.environment().put("NODE_OPTIONS", previous);
     }
     if (spec.coldMode != null)
       com.deepseekharness.app.util.ColdInstallPlan.applyEnvironment(
           builder.environment(), spec.coldMode);
     builder.environment().putAll(spec.environment);
+    // The preference is authoritative and sampled at process launch. The preload is inert
+    // for non-DSH Node processes and when the opt-in switch is off.
+    if (context != null)
+      builder.environment().put(
+          "DSHA_API_REDACTION",
+          new com.deepseekharness.app.core.ConfigStore(context).isApiPrivacyRedactionEnabled()
+              ? "1"
+              : "0");
     // Classification evidence comes from this APK, never a guest-writable JSON
     // or caller-supplied environment. Native backup independently reads the APK.
     builder.environment().remove("DSHA_MANAGED_PACKAGE_PROOFS_SHA256");

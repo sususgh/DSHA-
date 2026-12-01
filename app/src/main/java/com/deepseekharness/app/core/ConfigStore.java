@@ -184,6 +184,15 @@ public class ConfigStore {
     saveApiKey(v);
   }
 
+  /** Local-only privacy control; opt-in and deliberately not part of portable backups. */
+  public boolean isApiPrivacyRedactionEnabled() {
+    return flag(Constants.KEY_API_PRIVACY_REDACTION, false);
+  }
+
+  public void setApiPrivacyRedactionEnabled(boolean enabled) {
+    prefs.edit().putBoolean(Constants.KEY_API_PRIVACY_REDACTION, enabled).apply();
+  }
+
   /** 加密失败时保留旧凭据，让界面能明确报告保存失败。 */
   public boolean saveApiKey(String value) {
     try {

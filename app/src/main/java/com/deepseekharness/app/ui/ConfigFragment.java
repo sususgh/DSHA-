@@ -136,6 +136,23 @@ public class ConfigFragment extends Fragment {
         .setText(UiText.choose("网页内核", "Browser engine: System WebView"));
     proroot.setChecked(c.isProroot());
     lan.setChecked(c.isLanMode());
+    CompoundButton apiRedaction = v.findViewById(R.id.config_api_redaction);
+    apiRedaction.setChecked(c.isApiPrivacyRedactionEnabled());
+    apiRedaction.setOnCheckedChangeListener(
+        (button, enabled) -> {
+          c.setApiPrivacyRedactionEnabled(enabled);
+          Toast.makeText(
+                  ctx,
+                  UiText.choose(
+                      enabled
+                          ? "已开启 API 隐私脱敏。重新启动 Web 后生效；仅处理可识别的 JSON 文本。"
+                          : "已关闭 API 隐私脱敏。重新启动 Web 后生效。",
+                      enabled
+                          ? "API privacy redaction enabled. Restart Web to apply; only detectable JSON text is processed."
+                          : "API privacy redaction disabled. Restart Web to apply."),
+                  Toast.LENGTH_LONG)
+              .show();
+        });
     TextView lanPasswordStatus = v.findViewById(R.id.config_lan_password_status);
     renderLanPassword(c.hasLanPassword(), false);
     v.findViewById(R.id.config_lan_password)
@@ -189,6 +206,7 @@ public class ConfigFragment extends Fragment {
     // 标题列点按与开关等价；无障碍焦点落在开关上，读出标题与副文案。
     bindRowToggle(v, R.id.config_automatic_port_text, automaticPort);
     bindRowToggle(v, R.id.config_lan_text, lan);
+    bindRowToggle(v, R.id.config_api_redaction_text, apiRedaction);
     bindRowToggle(v, R.id.config_desktop_text, desktop);
     bindRowToggle(v, R.id.config_overlay_text, overlay);
 

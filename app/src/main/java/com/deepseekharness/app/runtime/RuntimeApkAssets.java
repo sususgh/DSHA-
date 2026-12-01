@@ -16,7 +16,7 @@ import java.util.Map;
 final class RuntimeApkAssets {
   private static final Cache CACHE = new Cache();
   private static final List<String> PRELOADS =
-      List.of("bridge-token-compat.cjs", "native-consent.cjs", "bridge-port.cjs");
+      List.of("bridge-token-compat.cjs", "native-consent.cjs", "bridge-port.cjs", "api-privacy-redaction.cjs");
 
   private RuntimeApkAssets() {}
 
