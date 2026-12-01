@@ -62,6 +62,15 @@
                     </LinearLayout>
                     <TextView android:id="@+id/config_lan_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_config_note" app:drawableStartCompat="@drawable/ic_onb_alert" android:drawablePadding="8dp" app:drawableTint="@color/shell_warn" android:includeFontPadding="false" android:lineSpacingExtra="2dp" android:paddingStart="@dimen/config_row_pad_start" android:paddingEnd="@dimen/config_row_pad_end" android:paddingTop="8dp" android:paddingBottom="9dp" android:text="@string/ui_lan_unencrypted" android:textColor="@color/shell_warn" android:textSize="12sp" android:visibility="gone" />
                     <View style="@style/ShellDivider" android:layout_marginStart="0dp" />
+                    <!-- API 请求发出前在本机替换可识别的个人信息；不承诺识别所有隐私。 -->
+                    <LinearLayout android:id="@+id/config_api_redaction_row" style="@style/ConfigRow" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:id="@+id/config_api_redaction_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
+                            <TextView style="@style/ConfigRowTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="API 隐私脱敏保护" />
+                            <TextView style="@style/ConfigRowSub" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="发送前在本机替换可识别的手机号、邮箱、身份证号和银行卡号；重启 Web 后生效。图片、文件及无法识别的信息不在处理范围内。" />
+                        </LinearLayout>
+                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/config_api_redaction" style="@style/ConfigSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                    <View style="@style/ShellDivider" android:layout_marginStart="0dp" />
                     <!-- 运行时兼容选项：折叠行 -->
                     <LinearLayout android:id="@+id/config_adv_header" style="@style/ConfigRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">

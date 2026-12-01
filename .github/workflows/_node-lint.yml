@@ -40,6 +40,8 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup-toolchain
+      - name: Test API privacy redaction filter
+        run: node tools/test-api-privacy-redaction.cjs
       - uses: ./.github/actions/android-sdk
         with:
           ndk: 'true'

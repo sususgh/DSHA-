@@ -48,6 +48,8 @@ public final class Constants {
 
   // ================= SharedPreferences 键（历史键名保持兼容，见 AGENTS.md） =================
   public static final String KEY_API_KEY = "api_key";
+  /** Local-only API request text redaction; disabled by default and excluded from backup. */
+  public static final String KEY_API_PRIVACY_REDACTION = "api_privacy_redaction_v1";
   public static final String KEY_PORT = "port";
   public static final String KEY_WEB_PORT_MODE = "web_port_mode";
   public static final String KEY_MODEL = "model";

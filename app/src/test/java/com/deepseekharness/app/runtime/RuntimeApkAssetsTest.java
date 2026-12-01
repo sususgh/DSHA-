@@ -34,6 +34,7 @@ public class RuntimeApkAssetsTest {
             "bridge-token-compat.cjs",
             "native-consent.cjs",
             "bridge-port.cjs",
+            "api-privacy-redaction.cjs",
             "managed-package-proofs.json"
           }) files.put(name, (name + " original").getBytes(StandardCharsets.UTF_8));
     }
@@ -64,8 +65,8 @@ public class RuntimeApkAssetsTest {
     var source = new Source();
     var first = cache.get(source);
     for (int i = 0; i < 20; i++) assertSame(first, cache.get(source));
-    assertEquals(4, source.opens);
-    assertEquals(3, first.preloads.size());
+    assertEquals(5, source.opens);
+    assertEquals(4, first.preloads.size());
     assertArrayEquals(source.files.get("bridge-port.cjs"), first.preloads.get("bridge-port.cjs"));
     String expected =
         java.util.HexFormat.of()
@@ -86,7 +87,7 @@ public class RuntimeApkAssetsTest {
     var next = cache.get(source);
     assertNotEquals(first.preloadId, next.preloadId);
     assertNotEquals(first.packageProofSha256, next.packageProofSha256);
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -96,7 +97,7 @@ public class RuntimeApkAssetsTest {
     var first = cache.get(source);
     source.owner = new Object();
     assertNotSame(first, cache.get(source));
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -108,7 +109,7 @@ public class RuntimeApkAssetsTest {
     source.files.put("native-consent.cjs", "mutable".getBytes(StandardCharsets.UTF_8));
     var next = cache.get(source);
     assertNotEquals(first.preloadId, next.preloadId);
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -120,7 +121,7 @@ public class RuntimeApkAssetsTest {
     assertEquals("LAUNCHER_APK_ASSETS_CHANGED", error.getMessage());
     var first = cache.get(source);
     assertSame(first, cache.get(source));
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -134,7 +135,7 @@ public class RuntimeApkAssetsTest {
     source.identity = "apk:inode:42:size:100:mtime:1:mode:0644";
     source.files.put("managed-package-proofs.json", old);
     assertNotSame(first, cache.get(source));
-    assertEquals(12, source.opens);
+    assertEquals(15, source.opens);
   }
 
   @Test
