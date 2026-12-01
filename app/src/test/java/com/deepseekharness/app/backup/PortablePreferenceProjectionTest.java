@@ -1,5 +1,6 @@
 package com.deepseekharness.app.backup;
 
+import com.deepseekharness.app.util.Constants;
 import org.junit.Test;
 import java.util.*;
 import static org.junit.Assert.*;
@@ -59,7 +60,12 @@ public class PortablePreferenceProjectionTest {
 
   @Test
   public void nativeDeviceGrantPreferencesNeverEnterPortableProjection() {
-    for (String key : List.of("clipboard_read_mode_v1", "sms_read", "dsha_device_grants")) {
+    for (String key :
+        List.of(
+            "clipboard_read_mode_v1",
+            "sms_read",
+            "dsha_device_grants",
+            Constants.KEY_API_PRIVACY_REDACTION)) {
       assertTrue(PortablePreferenceProjection.nativeOnly(key));
       assertFalse(PortablePreferenceProjection.transferable(key));
       assertEquals(

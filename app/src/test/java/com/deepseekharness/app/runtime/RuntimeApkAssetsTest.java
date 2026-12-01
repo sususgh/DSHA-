@@ -87,7 +87,7 @@ public class RuntimeApkAssetsTest {
     var next = cache.get(source);
     assertNotEquals(first.preloadId, next.preloadId);
     assertNotEquals(first.packageProofSha256, next.packageProofSha256);
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -97,7 +97,7 @@ public class RuntimeApkAssetsTest {
     var first = cache.get(source);
     source.owner = new Object();
     assertNotSame(first, cache.get(source));
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -109,7 +109,7 @@ public class RuntimeApkAssetsTest {
     source.files.put("native-consent.cjs", "mutable".getBytes(StandardCharsets.UTF_8));
     var next = cache.get(source);
     assertNotEquals(first.preloadId, next.preloadId);
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test
@@ -121,7 +121,7 @@ public class RuntimeApkAssetsTest {
     assertEquals("LAUNCHER_APK_ASSETS_CHANGED", error.getMessage());
     var first = cache.get(source);
     assertSame(first, cache.get(source));
-    assertEquals(8, source.opens);
+    assertEquals(10, source.opens);
   }
 
   @Test

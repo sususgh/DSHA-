@@ -8,7 +8,8 @@ const STRUCTURAL_KEYS = new Set([
   'model', 'role', 'type', 'id', 'tool_call_id', 'file_id', 'mime_type',
   'content_type', 'url', 'uri', 'image_url', 'detail', 'stream',
   'temperature', 'top_p', 'top_k', 'max_tokens', 'max_completion_tokens',
-  'frequency_penalty', 'presence_penalty', 'seed', 'stop'
+  'frequency_penalty', 'presence_penalty', 'seed', 'stop',
+  'api_key', 'apikey', 'access_token', 'refresh_token', 'authorization', 'cookie', 'password', 'secret'
 ]);
 
 const PHONE_RE = /(?<!\d)(?:\+?86[-\s]?)?1[3-9]\d{9}(?!\d)/g;
@@ -107,13 +108,11 @@ function install() {
     }
     const declaredLength = Number(request.headers.get('content-length') || 0);
     if (declaredLength > MAX_BODY_BYTES) {
-      if (routeIsChat) throw new Error('DSHA_PRIVACY_REDACTION_BODY_TOO_LARGE');
-      return originalFetch.call(this, request);
+      throw new Error('DSHA_PRIVACY_REDACTION_BODY_TOO_LARGE');
     }
     const raw = await request.clone().text();
     if (Buffer.byteLength(raw, 'utf8') > MAX_BODY_BYTES) {
-      if (routeIsChat) throw new Error('DSHA_PRIVACY_REDACTION_BODY_TOO_LARGE');
-      return originalFetch.call(this, request);
+      throw new Error('DSHA_PRIVACY_REDACTION_BODY_TOO_LARGE');
     }
 
     let payload;
